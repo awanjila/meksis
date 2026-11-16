@@ -108,6 +108,10 @@ class ProductController extends Controller
         $product_id = $request->id;
         $slug = Str::slug($request->product_name); // Generate slug from the product name
 
+        if ($request->filled('product_name')) {
+            Product::whereKey($product_id)->update(['slug' => $slug]);
+        }
+
         if ($request->file('product_image')) {
 
          $image = $request->file('product_image');

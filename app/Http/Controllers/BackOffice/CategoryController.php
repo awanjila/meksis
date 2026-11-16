@@ -94,7 +94,7 @@ class CategoryController extends Controller
         $category=Category::findOrfail($id);
         $categories=Category::latest()->get();
 
-        return view('admin.backoffice.category.edit_category', compact('category','categories'));
+        return view('admin.backOffice.category.edit_category', compact('category','categories'));
 
     } //EndMethod
 
