@@ -79,10 +79,19 @@ class ShopCatalogueTest extends TestCase
     {
         $this->product();
 
-        $this->get('/show/product-1/steel-tank-10000l')
+        $this->get('/show/shop/steel-tank-10000l')
             ->assertOk()
             ->assertSee('add-to-cart', false)
             ->assertSee('45000');
+    }
+
+    public function test_old_product_urls_redirect_to_the_shop_path(): void
+    {
+        $this->product();
+
+        $this->get('/show/product-1/steel-tank-10000l')
+            ->assertRedirect('/show/shop/steel-tank-10000l')
+            ->assertStatus(301);
     }
 
     public function test_related_products_hide_non_orderable_products(): void
@@ -90,7 +99,7 @@ class ShopCatalogueTest extends TestCase
         $product = $this->product();
         $this->product(['product_name' => 'Free Tank', 'slug' => 'free-tank', 'selling_price' => '0']);
 
-        $this->get('/show/product-1/'.$product->slug)
+        $this->get('/show/shop/'.$product->slug)
             ->assertOk()
             ->assertDontSee('Free Tank');
     }
@@ -99,7 +108,7 @@ class ShopCatalogueTest extends TestCase
     {
         $this->product(['product_name' => 'Free Tank', 'slug' => 'free-tank', 'selling_price' => '0']);
 
-        $this->get('/show/product-1/free-tank')->assertNotFound();
+        $this->get('/show/shop/free-tank')->assertNotFound();
     }
 
     public function test_quantity_controls_are_capped_at_99(): void

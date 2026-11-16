@@ -1,19 +1,19 @@
 <template>
   <div class="product-card">
-    <a :href="`/show/product-1/${product.slug}`" class="card-image">
+    <a :href="`/show/shop/${product.slug}`" class="card-image">
       <img :src="product.image_url" :alt="product.product_name" loading="lazy">
     </a>
     <div class="card-body">
       <p class="card-category">{{ product.category?.category_name }}</p>
       <h3 class="card-title">
-        <a :href="`/show/product-1/${product.slug}`">{{ product.product_name }}</a>
+        <a :href="`/show/shop/${product.slug}`">{{ product.product_name }}</a>
       </h3>
       <div class="card-footer">
         <span class="card-price">Ksh {{ product.selling_price }}</span>
         <span v-if="product.is_orderable" class="card-status">Available</span>
       </div>
       <div class="card-actions">
-        <a :href="`/show/product-1/${product.slug}`" class="btn btn-dark">View details</a>
+        <a :href="`/show/shop/${product.slug}`" class="btn btn-dark">View details</a>
         <button
           v-if="product.is_orderable"
           type="button"

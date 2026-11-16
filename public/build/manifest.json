@@ -5,14 +5,14 @@
     "src": "resources/css/app.css"
   },
   "resources/js/app.css": {
-    "file": "assets/app-076e67f2.css",
+    "file": "assets/app-41efc325.css",
     "src": "resources/js/app.css"
   },
   "resources/js/app.js": {
     "css": [
-      "assets/app-076e67f2.css"
+      "assets/app-41efc325.css"
     ],
-    "file": "assets/app-b02601c8.js",
+    "file": "assets/app-a06e7af6.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   }
