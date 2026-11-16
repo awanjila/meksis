@@ -59,25 +59,25 @@
 <script>
 const defaultSlides = [
   {
-    title: 'ELEVATED STEEL WATER TANKS',
+    title: 'ELEVATED STEEL WATER TANKS IN KENYA',
     description:
       'Premium quality pressed steel water tanks for industrial and commercial water storage solutions in Kenya.',
     image: '/images/hero/tank-hero.jpg'
   },
   {
-    title: 'GALVANIZED STEEL TANKS',
+    title: 'GALVANIZED STEEL TANKS IN KENYA',
     description:
       'Hot-dipped galvanized steel tanks with superior corrosion resistance and long-lasting durability.',
     image: '/images/hero/galvanized-tanks.jpg'
   },
   {
-    title: 'GRP WATER TANKS',
+    title: 'GRP WATER TANKS IN KENYA',
     description:
       'Lightweight Glass Reinforced Plastic tanks - the modern solution for clean water storage.',
     image: '/images/hero/grp-tanks.jpg'
   },
   {
-    title: 'STEEL FABRICATION',
+    title: 'STEEL FABRICATION IN KENYA',
     description:
       'Custom steel fabrication services for industrial and commercial applications.',
     image: '/images/hero/tank-hero.jpg'
