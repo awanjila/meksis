@@ -5,6 +5,7 @@ namespace App\Http\Controllers\BackOffice;
 use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use App\Models\Product;
 use Carbon\Carbon;
 use Intervention\Image\Facades\Image;
@@ -107,6 +108,10 @@ class ProductController extends Controller
         $product_id = $request->id;
         $slug = Str::slug($request->product_name); // Generate slug from the product name
 
+        if ($request->filled('product_name')) {
+            Product::whereKey($product_id)->update(['slug' => $slug]);
+        }
+
         if ($request->file('product_image')) {
 
          $image = $request->file('product_image');
@@ -167,14 +172,25 @@ class ProductController extends Controller
 
 
 public function DeleteProduct($id){
-    Product::findOrFail($id)->delete();
+    return DB::transaction(function () use ($id) {
+        $product = Product::lockForUpdate()->findOrFail($id);
 
-    $notification = array(
-        'message' => 'Product Deleted Successfully',
-        'alert-type' => 'warning'
-    );
+        if (\App\Models\OrderItem::where('product_id', $product->id)->exists()) {
+            return redirect()->back()->with([
+                'message' => 'This product appears in an order and cannot be deleted. Set its stock to 0 instead.',
+                'alert-type' => 'warning',
+            ]);
+        }
 
-    return redirect()->back()->with($notification);
+        $product->delete();
+
+        $notification = array(
+            'message' => 'Product Deleted Successfully',
+            'alert-type' => 'warning'
+        );
+
+        return redirect()->back()->with($notification);
+    });
 }
 
 public function BarCodeProduct($id){
